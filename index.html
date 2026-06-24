@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom — Period Care for Every First</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #FDF5F8;
+      color: #72243E;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: #FFF0F5;
+      border-radius: 24px;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      border: 0.5px solid #F4C0D1;
+      margin-bottom: 1rem;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F4C0D1;
+      color: #72243E;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 99px;
+      margin-bottom: 1.75rem;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 300;
+      color: #72243E;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: #D4537E; }
+    .hero p {
+      font-size: 17px;
+      color: #993556;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 2.25rem;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #D4537E;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #993556; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    /* Trust bar */
+    .trust-bar {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      border: 0.5px solid #F4C0D1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #72243E;
+      flex: 1;
+      min-width: 160px;
+      border-right: 0.5px solid #F4C0D1;
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item i { color: #D4537E; font-size: 18px; flex-shrink: 0; }
+    .trust-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      color: #993556;
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #993556;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: #72243E;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+
+    /* How it works */
+    .how-section { margin-bottom: 2rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .step {
+      background: #fff;
+      border: 0.5px solid #F4C0D1;
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FBEAF0;
+      color: #D4537E;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      border: 0.5px solid #F4C0D1;
+    }
+    .step h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #72243E;
+      margin-bottom: 0.4rem;
+    }
+    .step p { font-size: 12px; color: #993556; line-height: 1.55; font-weight: 500; }
+
+    /* What's inside */
+    .items-section {
+      background: #FFF0F5;
+      border-radius: 16px;
+      border: 0.5px solid #F4C0D1;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 7px 22px;
+      border-radius: 99px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0.5px solid #F4C0D1;
+      background: #fff;
+      color: #993556;
+      transition: all 0.15s;
+    }
+    .tab.active { background: #D4537E; color: #fff; border-color: #D4537E; }
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .item-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 0.5px solid #F4C0D1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #72243E;
+      font-weight: 500;
+    }
+    .item-pill i { color: #D4537E; font-size: 16px; flex-shrink: 0; }
+
+    /* Box options */
+    .boxes-section { margin-bottom: 2rem; }
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .box-card {
+      background: #fff;
+      border: 0.5px solid #F4C0D1;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      position: relative;
+    }
+    .box-card.featured { border: 2px solid #D4537E; }
+    .featured-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #D4537E;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+    .box-icon { font-size: 30px; margin-bottom: 0.75rem; color: #D4537E; display: block; }
+    .box-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #72243E;
+      margin-bottom: 0.5rem;
+    }
+    .box-card p { font-size: 13px; color: #993556; line-height: 1.55; font-weight: 500; }
+
+    /* Pricing CTA */
+    .cta-section {
+      background: #FBEAF0;
+      border: 0.5px solid #F4C0D1;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .price-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      margin: 1rem 0 1.5rem;
+    }
+    .price-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: #72243E;
+      letter-spacing: -2px;
+    }
+    .price-per { font-size: 16px; color: #993556; font-weight: 500; }
+    .price-note { font-size: 14px; color: #993556; font-weight: 500; margin-bottom: 2rem; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(75, 21, 40, 0.35);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      border: 0.5px solid #F4C0D1;
+    }
+    .modal-icon { font-size: 52px; color: #D4537E; margin-bottom: 1rem; }
+    .modal h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: #72243E;
+      margin-bottom: 0.75rem;
+    }
+    .modal p { font-size: 15px; color: #993556; line-height: 1.7; margin-bottom: 1.5rem; font-weight: 500; }
+    .email-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+    .email-row input {
+      flex: 1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      padding: 11px 16px;
+      border: 0.5px solid #F4C0D1;
+      border-radius: 99px;
+      outline: none;
+      color: #72243E;
+      background: #FFF0F5;
+    }
+    .email-row input:focus { border-color: #D4537E; }
+    .btn-notify {
+      font-family: 'Montserrat', sans-serif;
+      background: #D4537E;
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-notify:hover { background: #993556; }
+    .btn-close {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      color: #993556;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .success-msg {
+      display: none;
+      background: #EAF3DE;
+      border: 0.5px solid #C0DD97;
+      border-radius: 10px;
+      color: #3B6D11;
+      font-size: 14px;
+      padding: 10px 16px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #993556;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid #F4C0D1;
+      font-weight: 500;
+    }
+    footer strong {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      color: #72243E;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 30px; }
+      .trust-item { min-width: 100%; border-right: none; border-bottom: 0.5px solid #F4C0D1; }
+      .trust-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="hero">
+      <div class="logo-badge"><i class="ti ti-leaf"></i> bloom</div>
+      <h1>Your first period,<br><span>beautifully handled.</span></h1>
+      <p>A thoughtful monthly care package designed for young girls stepping into a new chapter — starting with a very special first box.</p>
+      <button class="btn-primary" onclick="openModal()">
+        <i class="ti ti-box"></i> Get my bloom box
+      </button>
+    </div>
+
+    <div class="trust-bar">
+      <div class="trust-item">
+        <i class="ti ti-leaf"></i>
+        <div>Organically sourced<span class="trust-sub">100% natural ingredients</span></div>
+      </div>
+      <div class="trust-item">
+        <i class="ti ti-paw"></i>
+        <div>PETA certified<span class="trust-sub">Cruelty-free &amp; vegan</span></div>
+      </div>
+      <div class="trust-item">
+        <i class="ti ti-shield-check"></i>
+        <div>Chemical-free<span class="trust-sub">No toxins, dyes, or fragrances</span></div>
+      </div>
+    </div>
+
+    <div class="how-section">
+      <p class="section-label">how it works</p>
+      <p class="section-title">Simple, kind, and always on time</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h4>Subscribe</h4><p>Pick your box and tell us a bit about where you are in your journey</p></div>
+        <div class="step"><div class="step-num">2</div><h4>We curate</h4><p>Our team lovingly puts together everything you'll need for the month</p></div>
+        <div class="step"><div class="step-num">3</div><h4>It arrives</h4><p>Delivered in a discreet, pretty box right to your door every month</p></div>
+        <div class="step"><div class="step-num">4</div><h4>Feel ready</h4><p>No more last-minute runs to the store — you're prepared and cared for</p></div>
+      </div>
+    </div>
+
+    <div class="items-section">
+      <p class="section-label">what's inside</p>
+      <p class="section-title">Everything you need, nothing you don't</p>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this, 'first')">The first box</button>
+        <button class="tab" onclick="switchTab(this, 'monthly')">Monthly box</button>
+      </div>
+      <div id="tab-first" class="tab-panel active">
+        <div class="item-pill"><i class="ti ti-star"></i> Welcome guide</div>
+        <div class="item-pill"><i class="ti ti-droplet"></i> Pads (variety pack)</div>
+        <div class="item-pill"><i class="ti ti-droplet-half"></i> Liners</div>
+        <div class="item-pill"><i class="ti ti-circle-dot"></i> Tampons</div>
+        <div class="item-pill"><i class="ti ti-heartbeat"></i> Heating patch</div>
+        <div class="item-pill"><i class="ti ti-mood-smile"></i> Cramp comfort tea</div>
+        <div class="item-pill"><i class="ti ti-candy"></i> Feel-good snacks</div>
+        <div class="item-pill"><i class="ti ti-ball"></i> Stress toy</div>
+        <div class="item-pill"><i class="ti ti-notebook"></i> Mini journal</div>
+        <div class="item-pill"><i class="ti ti-heart"></i> Self-care sticker sheet</div>
+        <div class="item-pill"><i class="ti ti-bulb"></i> Body Q&amp;A booklet</div>
+        <div class="item-pill"><i class="ti ti-gift"></i> Surprise treat</div>
+      </div>
+      <div id="tab-monthly" class="tab-panel">
+        <div class="item-pill"><i class="ti ti-droplet"></i> Pads (your size)</div>
+        <div class="item-pill"><i class="ti ti-droplet-half"></i> Liners</div>
+        <div class="item-pill"><i class="ti ti-circle-dot"></i> Tampons</div>
+        <div class="item-pill"><i class="ti ti-heartbeat"></i> Heating patch</div>
+        <div class="item-pill"><i class="ti ti-mood-smile"></i> Herbal tea</div>
+        <div class="item-pill"><i class="ti ti-candy"></i> Snack of the month</div>
+        <div class="item-pill"><i class="ti ti-ball"></i> Stress toy</div>
+        <div class="item-pill"><i class="ti ti-notebook"></i> Mini journal</div>
+        <div class="item-pill"><i class="ti ti-sparkles"></i> Skin care sample</div>
+        <div class="item-pill"><i class="ti ti-heart"></i> Self-care item</div>
+        <div class="item-pill"><i class="ti ti-gift"></i> Monthly surprise</div>
+      </div>
+    </div>
+
+    <div class="boxes-section">
+      <p class="section-label">choose your box</p>
+      <p class="section-title">One subscription, always the right fit</p>
+      <div class="boxes-grid">
+        <div class="box-card featured">
+          <div class="featured-badge">Most popular</div>
+          <i class="ti ti-stars box-icon"></i>
+          <h3>The first bloom</h3>
+          <p>Everything a girl needs for her very first period — extra care, extra love.</p>
+        </div>
+        <div class="box-card">
+          <i class="ti ti-refresh box-icon"></i>
+          <h3>Monthly bloom</h3>
+          <p>Refills and feel-good extras delivered every month like clockwork.</p>
+        </div>
+        <div class="box-card">
+          <i class="ti ti-gift box-icon"></i>
+          <h3>Gift a bloom</h3>
+          <p>Send someone you love their first or monthly box — wrapped and ready.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <p class="section-label">pricing</p>
+      <p class="section-title">Fair and flexible</p>
+      <div class="price-display">
+        <span class="price-num">$24</span>
+        <span class="price-per">/ month</span>
+      </div>
+      <p class="price-note">The first box is specially curated and ships free. Cancel anytime.</p>
+      <button class="btn-primary" onclick="openModal()">
+        <i class="ti ti-box"></i> Subscribe now
+      </button>
+    </div>
+
+    <footer>
+      <strong>bloom</strong> &nbsp;·&nbsp; Made with love for every girl's new beginning &nbsp;<i class="ti ti-heart" style="color: #D4537E;"></i>
+    </footer>
+
+  </div>
+
+  <div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-icon"><i class="ti ti-sparkles"></i></div>
+      <h2>We're almost ready!</h2>
+      <p>Bloom is coming soon — we're putting the finishing touches on your first care package. Drop your email and you'll be the first to know when we launch.</p>
+      <div class="email-row">
+        <input type="email" id="email-input" placeholder="your@email.com" />
+        <button class="btn-notify" onclick="handleNotify()">Notify me</button>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <i class="ti ti-check"></i> You're on the list! We'll be in touch soon.
+      </div>
+      <button class="btn-close" onclick="closeModal()">Maybe later</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal() { document.getElementById('modal').classList.add('open'); }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    function handleOverlayClick(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+    function handleNotify() {
+      const email = document.getElementById('email-input').value.trim();
+      if (!email || !email.includes('@')) { document.getElementById('email-input').focus(); return; }
+      document.querySelector('.email-row').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }
+    function switchTab(btn, id) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
